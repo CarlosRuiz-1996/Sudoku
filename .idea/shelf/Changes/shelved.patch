@@ -1,0 +1,481 @@
+Index: src/main/java/sudoku/ConfigText.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/sudoku/ConfigText.java b/src/main/java/sudoku/ConfigText.java
+new file mode 100644
+--- /dev/null	(date 1779829500567)
++++ b/src/main/java/sudoku/ConfigText.java	(date 1779829500567)
+@@ -0,0 +1,10 @@
++package sudoku;
++
++import org.springframework.context.annotation.ComponentScan;
++import org.springframework.context.annotation.Configuration;
++
++@Configuration
++@ComponentScan(basePackages = "sudoku")
++public class ConfigText {
++
++}
+\ No newline at end of file
+Index: .idea/encodings.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/encodings.xml b/.idea/encodings.xml
+new file mode 100644
+--- /dev/null	(date 1779828910706)
++++ b/.idea/encodings.xml	(date 1779828910706)
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="Encoding">
++    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
++  </component>
++</project>
+\ No newline at end of file
+Index: .gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+--- /dev/null	(date 1779827227317)
++++ b/.gitignore	(date 1779827227317)
+@@ -0,0 +1,39 @@
++target/
++!.mvn/wrapper/maven-wrapper.jar
++!**/src/main/**/target/
++!**/src/test/**/target/
++.kotlin
++
++### IntelliJ IDEA ###
++.idea/modules.xml
++.idea/jarRepositories.xml
++.idea/compiler.xml
++.idea/libraries/
++*.iws
++*.iml
++*.ipr
++
++### Eclipse ###
++.apt_generated
++.classpath
++.factorypath
++.project
++.settings
++.springBeans
++.sts4-cache
++
++### NetBeans ###
++/nbproject/private/
++/nbbuild/
++/dist/
++/nbdist/
++/.nb-gradle/
++build/
++!**/src/main/**/build/
++!**/src/test/**/build/
++
++### VS Code ###
++.vscode/
++
++### Mac OS ###
++.DS_Store
+\ No newline at end of file
+Index: src/main/java/sudoku/models/User.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/sudoku/models/User.java b/src/main/java/sudoku/models/User.java
+new file mode 100644
+--- /dev/null	(date 1779896440052)
++++ b/src/main/java/sudoku/models/User.java	(date 1779896440052)
+@@ -0,0 +1,28 @@
++package sudoku.models;
++
++import jakarta.persistence.*;
++import lombok.AllArgsConstructor;
++import lombok.Data;
++import lombok.NoArgsConstructor;
++
++@Data
++@Entity
++@Table(name = "users")
++@NoArgsConstructor
++@AllArgsConstructor
++public class User extends Auditing {
++
++    @Id
++    @GeneratedValue(strategy = GenerationType.IDENTITY)
++    private Long id;
++
++    @Column(nullable = false)
++    private String username;
++    @Column(nullable = false)
++    private Integer age;
++
++    private Integer level = 1;
++    private Integer score = 0;
++    private Integer completed = 0;
++
++}
+Index: .idea/vcs.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+new file mode 100644
+--- /dev/null	(date 1779827230383)
++++ b/.idea/vcs.xml	(date 1779827230383)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="VcsDirectoryMappings">
++    <mapping directory="$PROJECT_DIR$" vcs="Git" />
++  </component>
++</project>
+\ No newline at end of file
+Index: pom.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/pom.xml b/pom.xml
+new file mode 100644
+--- /dev/null	(date 1779896295076)
++++ b/pom.xml	(date 1779896295076)
+@@ -0,0 +1,74 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project xmlns="http://maven.apache.org/POM/4.0.0"
++         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
++    <modelVersion>4.0.0</modelVersion>
++
++    <groupId>Sudoku</groupId>
++    <artifactId>Sudoku</artifactId>
++    <version>1.0-SNAPSHOT</version>
++
++    <properties>
++        <maven.compiler.source>21</maven.compiler.source>
++        <maven.compiler.target>21</maven.compiler.target>
++        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
++    </properties>
++
++    <dependencies>
++        <!-- Source: https://mvnrepository.com/artifact/org.springframework/spring-context -->
++        <dependency>
++            <groupId>org.springframework</groupId>
++            <artifactId>spring-context</artifactId>
++            <version>6.2.18</version>
++            <scope>compile</scope>
++        </dependency>
++
++        <!-- Source: https://mvnrepository.com/artifact/org.springframework/spring-jdbc -->
++        <dependency>
++            <groupId>org.springframework</groupId>
++            <artifactId>spring-jdbc</artifactId>
++            <version>6.2.18</version>
++            <scope>compile</scope>
++        </dependency>
++        <!-- Source: https://mvnrepository.com/artifact/com.mysql/mysql-connector-j -->
++        <dependency>
++            <groupId>com.mysql</groupId>
++            <artifactId>mysql-connector-j</artifactId>
++            <version>9.4.0</version>
++            <scope>compile</scope>
++        </dependency>
++
++        <!-- Source: https://mvnrepository.com/artifact/jakarta.persistence/jakarta.persistence-api -->
++        <dependency>
++            <groupId>jakarta.persistence</groupId>
++            <artifactId>jakarta.persistence-api</artifactId>
++            <version>3.2.0</version>
++            <scope>compile</scope>
++        </dependency>
++
++        <!-- Source: https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-core -->
++        <dependency>
++            <groupId>org.hibernate.orm</groupId>
++            <artifactId>hibernate-core</artifactId>
++            <version>7.3.4.Final</version>
++            <scope>compile</scope>
++        </dependency>
++
++        <!-- Source: https://mvnrepository.com/artifact/org.springframework/spring-orm -->
++        <dependency>
++            <groupId>org.springframework</groupId>
++            <artifactId>spring-orm</artifactId>
++            <version>7.0.6</version>
++            <scope>compile</scope>
++        </dependency>
++
++        <!-- Source: https://mvnrepository.com/artifact/org.projectlombok/lombok -->
++        <dependency>
++            <groupId>org.projectlombok</groupId>
++            <artifactId>lombok</artifactId>
++            <version>1.18.46</version>
++            <scope>compile</scope>
++        </dependency>
++    </dependencies>
++
++</project>
+\ No newline at end of file
+Index: src/main/java/sudoku/Main.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/sudoku/Main.java b/src/main/java/sudoku/Main.java
+new file mode 100644
+--- /dev/null	(date 1779836150188)
++++ b/src/main/java/sudoku/Main.java	(date 1779836150188)
+@@ -0,0 +1,27 @@
++package sudoku;
++
++import org.springframework.context.annotation.AnnotationConfigApplicationContext;
++
++import javax.sql.DataSource;
++import java.sql.Connection;
++
++public class Main {
++
++
++    public static void main(String[] args) {
++        AnnotationConfigApplicationContext context =
++                new AnnotationConfigApplicationContext(ConfigText.class);
++
++        DataSource dataSource =
++                context.getBean(DataSource.class);
++
++        try (Connection conn = dataSource.getConnection()) {
++
++            System.out.println(conn.isValid(1));
++
++        } catch (Exception e) {
++            e.printStackTrace();
++        }
++
++    }
++}
+\ No newline at end of file
+Index: .idea/.gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/.gitignore b/.idea/.gitignore
+new file mode 100644
+--- /dev/null	(date 1779827230236)
++++ b/.idea/.gitignore	(date 1779827230236)
+@@ -0,0 +1,10 @@
++# Default ignored files
++/shelf/
++/workspace.xml
++# Ignored default folder with query files
++/queries/
++# Datasource local storage ignored files
++/dataSources/
++/dataSources.local.xml
++# Editor-based HTTP Client requests
++/httpRequests/
+Index: src/main/java/sudoku/configuration/DatabaseConfig.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/sudoku/configuration/DatabaseConfig.java b/src/main/java/sudoku/configuration/DatabaseConfig.java
+new file mode 100644
+--- /dev/null	(date 1779836165285)
++++ b/src/main/java/sudoku/configuration/DatabaseConfig.java	(date 1779836165285)
+@@ -0,0 +1,32 @@
++package sudoku.configuration;
++
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++import org.springframework.jdbc.datasource.DriverManagerDataSource;
++
++import javax.sql.DataSource;
++
++@Configuration
++public class DatabaseConfig {
++
++    @Bean
++    public DataSource dataSource() {
++
++        DriverManagerDataSource dataSource =
++                new DriverManagerDataSource();
++
++        dataSource.setDriverClassName(
++                "com.mysql.cj.jdbc.Driver"
++        );
++
++        dataSource.setUrl(
++                "jdbc:mysql://localhost:3306/tienda"
++        );
++
++        dataSource.setUsername("root");
++
++        dataSource.setPassword("admin");
++
++        return dataSource;
++    }
++}
+Index: src/main/java/sudoku/ServiceTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/sudoku/ServiceTest.java b/src/main/java/sudoku/ServiceTest.java
+new file mode 100644
+--- /dev/null	(date 1779829284889)
++++ b/src/main/java/sudoku/ServiceTest.java	(date 1779829284889)
+@@ -0,0 +1,10 @@
++package sudoku;
++
++import org.springframework.stereotype.Service;
++
++@Service
++public class ServiceTest {
++    public void hello() {
++        System.out.println("Hello Spring");
++    }
++}
+Index: src/main/java/sudoku/models/Auditing.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/sudoku/models/Auditing.java b/src/main/java/sudoku/models/Auditing.java
+new file mode 100644
+--- /dev/null	(date 1779896440047)
++++ b/src/main/java/sudoku/models/Auditing.java	(date 1779896440047)
+@@ -0,0 +1,30 @@
++package sudoku.models;
++
++import jakarta.persistence.MappedSuperclass;
++import jakarta.persistence.PrePersist;
++import jakarta.persistence.PreUpdate;
++import lombok.Data;
++
++import java.time.LocalDateTime;
++
++@Data
++@MappedSuperclass
++public abstract class Auditing {
++    protected LocalDateTime createdAt;
++
++    protected LocalDateTime updatedAt;
++
++    @PrePersist
++    protected void onCreate() {
++
++        createdAt = LocalDateTime.now();
++
++        updatedAt = LocalDateTime.now();
++    }
++
++    @PreUpdate
++    protected void onUpdate() {
++
++        updatedAt = LocalDateTime.now();
++    }
++}
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+new file mode 100644
+--- /dev/null	(date 1779827230367)
++++ b/.idea/misc.xml	(date 1779827230367)
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="ExternalStorageConfigurationManager" enabled="true" />
++  <component name="MavenProjectsManager">
++    <option name="originalFiles">
++      <list>
++        <option value="$PROJECT_DIR$/pom.xml" />
++      </list>
++    </option>
++  </component>
++  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="21" project-jdk-type="JavaSDK">
++    <output url="file://$PROJECT_DIR$/out" />
++  </component>
++</project>
+\ No newline at end of file
+Index: src/main/java/sudoku/configuration/JpaConfiguration.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/sudoku/configuration/JpaConfiguration.java b/src/main/java/sudoku/configuration/JpaConfiguration.java
+new file mode 100644
+--- /dev/null	(date 1779895790537)
++++ b/src/main/java/sudoku/configuration/JpaConfiguration.java	(date 1779895790537)
+@@ -0,0 +1,57 @@
++package sudoku.configuration;
++
++import jakarta.persistence.EntityManagerFactory;
++import org.springframework.context.annotation.Bean;
++import org.springframework.context.annotation.Configuration;
++import org.springframework.orm.jpa.JpaTransactionManager;
++import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
++import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
++import org.springframework.transaction.PlatformTransactionManager;
++import org.springframework.transaction.annotation.EnableTransactionManagement;
++
++import javax.sql.DataSource;
++import java.util.Properties;
++
++@Configuration
++@EnableTransactionManagement
++public class JpaConfiguration {
++
++    @Bean
++    public LocalContainerEntityManagerFactoryBean
++    entityManagerFactory(DataSource dataSource) {
++
++        LocalContainerEntityManagerFactoryBean em =
++                new LocalContainerEntityManagerFactoryBean();
++
++        em.setDataSource(dataSource);
++
++        em.setPackagesToScan("sudoku");
++
++        HibernateJpaVendorAdapter vendorAdapter =
++                new HibernateJpaVendorAdapter();
++
++        em.setJpaVendorAdapter(vendorAdapter);
++
++        Properties props = new Properties();
++
++        props.put("hibernate.hbm2ddl.auto", "update");
++
++        props.put("hibernate.show_sql", true);
++
++        props.put(
++                "hibernate.dialect",
++                "org.hibernate.dialect.MySQLDialect"
++        );
++
++        em.setJpaProperties(props);
++
++        return em;
++    }
++
++    @Bean
++    public PlatformTransactionManager transactionManager(
++            EntityManagerFactory emf) {
++
++        return new JpaTransactionManager(emf);
++    }
++}
